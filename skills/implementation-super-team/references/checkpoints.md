@@ -2,7 +2,9 @@
 
 Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. Short solo tasks can keep these notes in chat. If the task grows, create a checkpoint from the original notes and subsequent decisions as soon as delegation or a long run becomes likely. Never treat later edits as the starting state.
 
-For planned delegation or resumable work, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Use a durable writable location outside the checkout, defaulting to `~/.local/state/super-team/<run-id>/state.yaml`. Keep logs and artifacts in the run directory, excluded from product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
+For planned delegation or resumable work, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Default to `.super-team/<run-id>/state.yaml` at the checkout root. Keep logs and artifacts alongside the checkpoint.
+
+If Git doesn't already ignore `.super-team/`, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
 
 ## During the run
 
