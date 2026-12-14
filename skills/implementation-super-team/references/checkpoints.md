@@ -6,10 +6,10 @@ For planned delegation or resumable work, create the checkpoint before edits. St
 
 ## During the run
 
-Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings.
+Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings. Update `mode` to reflect actual delegation. Any builder makes the run delegated implementation. Delegating only verification or review counts as review-only.
 
 - Before dispatch, record ownership, dependencies, checkout and base revision or manifest. Add agent IDs when available. Track work from pending to running to done. On return, identify each builder's output by commit, patch or checkout plus manifest.
-- Record required checks and review areas as pending when selected, before dispatching affected work. Mark checks passed, failed or blocked with commands, scenarios and observed results. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
+- Record required checks and review areas as pending when selected, before dispatching affected work. Distinguish automated checks, lane verification, integration verification and specialist review. Record commands, scenarios and observed results. Mark omitted planned checks with a reason, using `skipped` for optional checks and `blocked` for required ones. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
 - Before merging or applying a patch, record source, target, operation and starting state. Clear it alongside the outcome and resulting version. Reset affected checks to pending when inputs change.
 - Link each open finding to its reporter or originating check and fix owner. Record a verified fix, disproof with evidence or explicit caller acceptance.
 - Set run status to `blocked` with the missing input, `active` when continuing and `complete` only after final acceptance.

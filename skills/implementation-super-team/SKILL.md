@@ -15,4 +15,6 @@ Lead from this chat. Own integration and final acceptance. Honor caller instruct
 4. **Review.** For consequential risks, including in lead-written code, assign fresh read-only specialists separate from verifiers to challenge assumptions and probe failures. Run review and verification concurrently on the same stable version when safe. Require location, impact and reproducible evidence for findings.
 5. **Repair.** Resume original authors for fixes. Isolate repairs or wait for checks to finish. As lead, reintegrate fixes before resuming reporters for rechecks. Add regression tests and repeat affected verification and reviews. Replace agents when unavailable, repeatedly unsuccessful or burdened by stale context.
 
-Confirm required checks cover the final version. Reuse evidence only for unchanged inputs. Close when deliverables are complete, required checks pass and findings are fixed and rechecked, disproved with evidence or explicitly accepted by the caller. Report evidence, gaps and any checkpoint path. If blocked, record the missing requirement and next action.
+Complete all deliverables and pass required checks on the final version. Fix and recheck findings, disprove them with evidence or obtain caller acceptance. Reuse evidence only for unchanged inputs.
+
+Report actual mode (solo, review-only or delegated implementation), independent checks run, reasons for omitted planned checks, evidence and any checkpoint path. Record blockers and next actions.
