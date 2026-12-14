@@ -7,7 +7,7 @@ decisions: []
 work: []                 # owner, agent ID, scope, paths, dependencies, status
 candidate: null          # commit or manifest
 pending_operation: null  # operation, source, target, starting state
-checks: []               # requirement, owner, checked inputs, command or scenario, result, evidence
-findings: []             # location, impact, evidence, owner, status, fix and recheck or caller acceptance
+checks: []               # id, requirement, owner, agent ID, status (initially pending), checked inputs, command or scenario, result, evidence
+findings: []             # location, impact, evidence, reporter agent ID or check ID, fix owner, status, fix and recheck or caller acceptance
 blocker: null
 next_action: Define shared contracts, ownership and required checks.

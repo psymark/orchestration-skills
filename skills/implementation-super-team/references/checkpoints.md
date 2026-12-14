@@ -7,9 +7,10 @@ For delegated or resumable work, copy [state.yaml](../assets/state.yaml) to a du
 Only the lead writes state. Replace it atomically using a temporary file in the same directory. Update the next action at handoffs, findings, integration and stops. Record decisions, active assignments, open findings and links to evidence so the lead can resume after compaction. Retain full attempt history when needed for audit or diagnosis.
 
 - Before edits, pin the brief, acceptance criteria, checkout, baseline and fingerprints of pre-existing changes. Preserve originals or isolate overlapping work. Record ownership and dependencies before dispatch and add live agent IDs when available.
+- Add required checks and review areas to `checks` as `pending` when selected, before dispatching affected work. Update their status and evidence as results arrive.
 - Identify checked inputs by commit or a manifest covering relevant modified and untracked files, dependencies and environment. Keep commands, custom probes and observed results. Retain a patch including new files or a snapshot when needed to reconstruct work or test in isolation. Reuse identical artifacts.
 - Before a merge or patch application, record the operation, source, target and starting state. Clear it in the same update that records the outcome and resulting version.
-- Link findings to owners, fixes and rechecks or explicit caller acceptance. Record blockers and what's needed to resume.
+- Record each finding’s reporter agent ID or originating check alongside its fix owner. Link the fix and recheck or explicit caller acceptance. Record blockers and what's needed to resume.
 
 ## On resume
 
