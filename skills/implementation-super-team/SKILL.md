@@ -1,16 +1,16 @@
 ---
 name: implementation-super-team
-description: Implement an agreed spec with parallel builders, independent verification, and specialist review. Use when the caller requests an implementation super team or resumes an existing run.
+description: Implement an agreed spec with one integration owner, parallel builders where useful, and independent review of consequential changes. Use when the caller requests an implementation super team or resumes an existing run.
 ---
 
 # Implementation Super Team
 
-Orchestrate from the current chat. Use the agreed spec, ticket, or brief as the source of scope, decisions, and acceptance criteria. If an unresolved choice changes scope or commits several lanes to a consequential design, surface the trade-off before dispatching affected work.
+Lead from the current chat. Own integration and final acceptance. Follow the caller's instructions on scope, lanes, models, effort and required checks. Resolve consequential design or scope questions before releasing dependent work.
 
-[Create or resume the run checkpoint](references/checkpoints.md). Coordinate builders, verifiers, and reviewers as direct subagents when authorized. If delegation is unavailable, run feasible checks and record which independent checks remain open.
+1. **Plan.** Identify acceptance checks and costly failure modes. Handle small or tightly coupled work directly. Delegate to direct subagents when authorized and parallel progress justifies coordination. [Create or resume a checkpoint](references/checkpoints.md) for delegated or resumable work.
+2. **Build.** Stabilize shared contracts first. Give each builder a deliverable, owned paths, prerequisites and targeted checks. Sequence or isolate overlapping writes, including test outputs. Require commands, results and gaps. Seek early independent verification if a lane error would force costly downstream rework. Automate routine checks. When effort is discretionary, use moderate effort for bounded tasks and high effort for difficult reasoning.
+3. **Integrate.** Combine work in dependency order. Exercise the agreed workflow through real entry points. Share results for identical checks on unchanged inputs. Run acceptance and independent review concurrently on the same stable version when safe.
+4. **Review by risk.** For each consequential risk, including lead-written code, assign a fresh read-only specialist independent of the authors. Combine related risks in one assignment. Ask reviewers to inspect the code and probe plausible failures against independently derived expectations. Add a separate integration verifier for uncovered interactions.
+5. **Repair and close.** Require location, impact and reproducible evidence for findings. Prefer the original builder for fixes and original reviewer for rechecks. Add regression tests where practical. Seek fresh judgment for disputed findings, repeated misses or substantial redesign. Repeat affected reviews and run required regression and acceptance checks against the final version.
 
-1. **Assign lanes.** Use the spec’s optional *Implementation lanes* when supplied. Otherwise derive lanes from the spec and checkout. Give each builder a deliverable, owned paths, prerequisites, starting revision, and acceptance checks. Release work when its inputs and shared contracts are stable. Isolate or sequence work with overlapping writes, including test outputs.
-2. **Verify each lane.** Give a fresh, read-only verifier the spec criteria, baseline, and builder’s exact candidate. Require reproducible evidence for pass, fail, or blocked. Send failures to the builder with the finding and independently verify the fix.
-3. **Integrate.** As sole integration owner, combine verified work in dependency order. Have an independent verifier exercise the combined candidate through normal entry points, cross-lane contracts, and relevant regression checks. Route failures to an owner. Include integration edits and conflict resolutions in verification.
-4. **Review and repair.** Assign fresh, read-only specialists distinct review areas on the same integrated candidate. Require location, impact, and evidence. Consolidate findings, route actionable fixes through lane verification and integration, then repeat affected reviews.
-5. **Close.** Finish when all deliverables are integrated, checks cover the final candidate, and actionable findings are fixed or explicitly accepted by the caller. If blocked, record the missing input and next action. Report results, outstanding gaps, and the checkpoint path.
+Close only when all deliverables and required checks are complete and findings are resolved or explicitly accepted by the caller. If independent review is unavailable, run feasible checks and leave required review open. Report results, gaps, next action if blocked, and any checkpoint path.

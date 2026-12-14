@@ -1,35 +1,13 @@
-version: 1
-run_id: null
-brief:
-  source: null
-  acceptance: []
-target:
-  checkout: null
-  baseline: null
-  preexisting_changes: []
-phase: implementation
-next_action: Define lanes and required checks.
+version: 2
+brief: {}                # source, fingerprint, acceptance criteria
+checkout: null
+baseline: null
+preexisting_changes: []  # path, fingerprint, preserved copy if needed
+decisions: []
+work: []                 # owner, agent ID, scope, paths, dependencies, status
+candidate: null          # commit or manifest
+pending_operation: null  # operation, source, target, starting state
+checks: []               # requirement, owner, checked inputs, command or scenario, result, evidence
+findings: []             # location, impact, evidence, owner, status, fix and recheck or caller acceptance
 blocker: null
-# Blocker fields
-# reason, resume_phase, required_input
-lanes: []
-# Lane fields
-# id, deliverable, paths, depends_on, acceptance, status, checkout,
-# baseline, candidate, verification_round
-integration:
-  candidate: null
-  required_checks: []
-  pending_operation: null
-  # Pending operation fields
-  # operation, target_checkout, starting_candidate, lane_id, lane_candidate
-review:
-  round: 0
-  required_lenses: []
-attempts: []
-# Attempt fields
-# id, role, lane_or_lens, round, input_candidate, output_candidate,
-# status, agent_id, result, command_or_scenario, evidence, superseded_by
-findings: []
-# Finding fields
-# id, source_attempt, location, impact, owner, disposition,
-# fix_candidate, recheck_attempt, user_acceptance
+next_action: Define shared contracts, ownership and required checks.
