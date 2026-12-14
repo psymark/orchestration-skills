@@ -36,10 +36,10 @@ See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds th
 
 The super team combines several patterns, each with its own research behind it:
 
-- **Builder + verifier**: builders run targeted checks. Independent reviewers test consequential behavior.
+- **Builder + verifier**: builders run targeted checks. The lead adds an independent lane verifier when errors would be costly or hard to detect.
 - **Lanes**: split the work by owned files so builders can run in parallel without stepping on each other.
-- **Single integration owner**: the lead combines changes in dependency order and checks the complete workflow.
-- **Specialist review**: reviewers probe related risks together and recheck fixes. Add a separate verifier for uncovered interactions.
+- **Single integration owner**: the lead combines changes in dependency order. An independent verifier checks the integrated workflow against the spec.
+- **Specialist review**: separate reviewers look for failures beyond the acceptance criteria and recheck fixes.
 - **Checkpointing**: the run's state lives in a file, so a crashed or interrupted run resumes instead of restarting.
 
 Each of these holds up on its own. Whether they still pay off when you stack all of them, or whether coordination cost eats the gains, is what the benchmark is for. [docs/background.md](docs/background.md) collects the research behind each pattern and the arguments against multi-agent setups.

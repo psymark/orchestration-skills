@@ -29,7 +29,7 @@ Split the work into lanes with owned files, run them in parallel, and have one o
 
 ## Specialist review
 
-A fresh specialist can verify related risks together on the integrated candidate and return to check fixes.
+While the verifier checks the spec, fresh specialists look for failure modes the spec may have missed.
 
 - Du et al., [*Improving Factuality and Reasoning through Multiagent Debate*](https://arxiv.org/abs/2305.14325) (2023). Several independent agents catch errors that one misses.
 
