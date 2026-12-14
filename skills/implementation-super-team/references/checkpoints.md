@@ -1,21 +1,23 @@
 # Checkpoint and recovery
 
-For delegated or resumable work, copy [state.yaml](../assets/state.yaml) to a durable local run directory outside the product diff, defaulting to `.super-team/<run-id>/state.yaml`. For a short solo task, the chat is sufficient unless the caller requests a checkpoint.
+Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. Short solo tasks can keep these notes in chat. If the task grows, create a checkpoint from the original notes and subsequent decisions as soon as delegation or a long run becomes likely. Never treat later edits as the starting state.
+
+For planned delegation or resumable work, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Use a durable writable location outside the checkout, defaulting to `~/.local/state/super-team/<run-id>/state.yaml`. Keep logs and artifacts in the run directory, excluded from product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
 
 ## During the run
 
-Only the lead writes state. Replace it atomically using a temporary file in the same directory. Update the next action at handoffs, findings, integration and stops. Record decisions, active assignments, open findings and links to evidence so the lead can resume after compaction. Retain full attempt history when needed for audit or diagnosis.
+Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings.
 
-- Before edits, pin the brief, acceptance criteria, checkout, baseline and fingerprints of pre-existing changes. Preserve originals or isolate overlapping work. Record ownership and dependencies before dispatch and add live agent IDs when available.
-- Add required checks and review areas to `checks` as `pending` when selected, before dispatching affected work. Update their status and evidence as results arrive.
-- Identify checked inputs by commit or a manifest covering relevant modified and untracked files, dependencies and environment. Keep commands, custom probes and observed results. Retain a patch including new files or a snapshot when needed to reconstruct work or test in isolation. Reuse identical artifacts.
-- Before a merge or patch application, record the operation, source, target and starting state. Clear it in the same update that records the outcome and resulting version.
-- Record each finding’s reporter agent ID or originating check alongside its fix owner. Link the fix and recheck or explicit caller acceptance. Record blockers and what's needed to resume.
+- Before dispatch, record ownership, dependencies, checkout and base revision or manifest. Add agent IDs when available. Track work from pending to running to done. On return, identify each builder's output by commit, patch or checkout plus manifest.
+- Record required checks and review areas as pending when selected, before dispatching affected work. Mark checks passed, failed or blocked with commands, scenarios and observed results. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
+- Before merging or applying a patch, record source, target, operation and starting state. Clear it alongside the outcome and resulting version. Reset affected checks to pending when inputs change.
+- Link each open finding to its reporter or originating check and fix owner. Record a verified fix, disproof with evidence or explicit caller acceptance.
+- Set run status to `blocked` with the missing input, `active` when continuing and `complete` only after final acceptance.
 
 ## On resume
 
-Open the supplied checkpoint or the unique matching active run. For version 1, use lanes and attempts to recover assignments and evidence, check `integration.pending_operation` and preserve existing records and required checks.
+Open the supplied checkpoint or the unique matching active or blocked run for this checkout and brief. Skip completed runs. Preserve version 1 in place, including lanes, attempts, `integration.pending_operation`, required checks, `review.required_lenses`, `phase` and `blocker.resume_phase`.
 
-Compare the brief, actual files, user edits and live writers with saved state. Confirm previous writers stopped before reassignment or isolate replacements. Reconcile pending operations against history and working files before retrying. If ownership is unclear, preserve changes and block conflicting work.
+Compare the brief, checkout, user edits, live writers and each builder's base and artifact with recorded state. Confirm previous writers stopped before reassignment or isolate replacements. Reconcile pending operations against history and working files before retrying. Preserve ambiguous changes and block conflicting work.
 
 Invalidate checks affected by changed inputs or missing evidence. Continue from the earliest unmet dependency or check.
