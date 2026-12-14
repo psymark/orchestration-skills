@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Super Team"
+  short_description: "Coordinate, verify, and resume team implementation"
+  default_prompt: "Use $implementation-super-team to implement an agreed spec, or resume from its state file."
