@@ -8,7 +8,7 @@ The agent that wrote the code is a poor judge of whether it works. A separate ch
 
 - Cobbe et al., [*Training Verifiers to Solve Math Word Problems*](https://arxiv.org/abs/2110.14168) (2021). Generating many candidates and letting a verifier pick beats fine-tuning the generator alone.
 - Lightman et al., [*Let's Verify Step by Step*](https://arxiv.org/abs/2305.20050) (2023). Checking each step of the work beats checking only the final answer.
-- Huang et al., [*Large Language Models Cannot Self-Correct Reasoning Yet*](https://arxiv.org/abs/2310.01798) (2023). Without external feedback, models asked to review their own answers often make them worse. This is why the skill's verifiers are fresh agents that must produce reproducible evidence.
+- Huang et al., [*Large Language Models Cannot Self-Correct Reasoning Yet*](https://arxiv.org/abs/2310.01798) (2023). Without external feedback, models asked to review their own answers often make them worse. The skill asks independent reviewers to produce reproducible evidence for consequential behavior.
 - Chen et al., [*CodeT: Code Generation with Generated Tests*](https://arxiv.org/abs/2207.10397) (2022) and Li et al., [*Competition-Level Code Generation with AlphaCode*](https://arxiv.org/abs/2203.07814) (2022). Executing candidates against tests is a strong filter for code.
 - Huang et al., [*AgentCoder*](https://arxiv.org/abs/2312.13010) (2023). Separate programmer, test-designer and executor agents outperform a single agent doing all three.
 
@@ -29,7 +29,7 @@ Split the work into lanes with owned files, run them in parallel, and have one o
 
 ## Specialist review
 
-Several fresh reviewers, each with one area, look at the same integrated candidate.
+While the verifier checks the spec, fresh specialists look for failure modes the spec may have missed.
 
 - Du et al., [*Improving Factuality and Reasoning through Multiagent Debate*](https://arxiv.org/abs/2305.14325) (2023). Several independent agents catch errors that one misses.
 

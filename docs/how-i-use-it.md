@@ -4,11 +4,11 @@ A short guide to the workflow these skills are built for. It's how I work today,
 
 ## One main session
 
-I keep one main session open per project. It is the hub: I talk to it, it holds the plan, and it decides what runs where. It does very little hands-on coding itself.
+I keep one main session open per project. It is the hub: I talk to it, it holds the plan, and it decides what runs where. It owns shared contracts, integration and final acceptance.
 
 1. **Agree on the spec first.** In the main session, talk the task through until there's a spec with clear acceptance criteria. Getting grilled on the plan at this stage saves more time than anything the team does later. If the spec has natural parallel parts, write them down as *Implementation lanes*: the skill uses them as-is.
-2. **Invoke the super team from the main session.** *"Use an implementation super team to build this spec."* The main session becomes the orchestrator. Builders, verifiers and reviewers run as its subagents, and the run's state goes to `.super-team/<run-id>/state.yaml`.
-3. **Stay in the main session while it works.** Answer the trade-offs it surfaces, and accept or reject review findings. If something interrupts the run, ask it to resume: it reads the checkpoint and carries on from the earliest unmet step.
+2. **Invoke the super team from the main session.** *"Use an implementation super team to build this spec."* The main session becomes the orchestrator. It coordinates builders, integrates their work and assigns an independent verifier to check the workflow. Separate reviewers probe consequential risks. Team runs save state in `.super-team/<run-id>/state.yaml` at the checkout root by default.
+3. **Stay in the main session while it works.** Answer the trade-offs it surfaces, and accept or reject review findings. If a checkpointed run stops, ask the lead to resume from the earliest unmet step.
 
 ## Other sessions, run from the main one
 
@@ -22,4 +22,4 @@ The rule of thumb:
 
 ## When not to use it
 
-For a small change, one agent is faster and cheaper than a team. The super team pays for itself when the work splits into lanes, or when being wrong is expensive enough to justify independent verification. We're measuring where that line actually is with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench).
+For a small, low-risk change, I usually keep the work in the main session. The super team pays for itself when the work splits into lanes, or when being wrong is expensive enough to justify independent verification. We're measuring where that line actually is with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench).

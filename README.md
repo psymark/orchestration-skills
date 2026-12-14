@@ -10,9 +10,9 @@ Each skill here is a hypothesis about what a good team looks like. We test those
 
 | Skill | What it does |
 | --- | --- |
-| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with parallel builders in separate lanes, a fresh verifier for each lane, one integration owner, and specialist reviewers. Keeps a checkpoint file so a run can be resumed. |
+| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Delegates independent work when useful, checkpoints team runs and assigns independent reviewers to consequential risks. |
 
-A smaller variant for tasks that don't need the full team is likely next.
+Small changes can stay with the lead. A change to a critical calculation may still need an independent reviewer even if it touches only one file.
 
 ## Install
 
@@ -36,11 +36,11 @@ See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds th
 
 The super team combines several patterns, each with its own research behind it:
 
-- **Builder + verifier**: whoever wrote the code doesn't get to say it works.
+- **Builder + verifier**: builders run targeted checks. The lead adds an independent lane verifier when errors would be costly or hard to detect.
 - **Lanes**: split the work by owned files so builders can run in parallel without stepping on each other.
-- **Single integration owner**: one agent merges verified lanes in dependency order, and the combined result is verified again.
-- **Specialist review**: fresh reviewers, each with one area, on the same integrated candidate.
-- **Checkpointing**: the run's state lives in a file, so a crashed or interrupted run resumes instead of restarting.
+- **Single integration owner**: the lead combines changes in dependency order. When builders implement any part, an independent verifier checks the integrated workflow, shared contracts and relevant regressions.
+- **Specialist review**: separate reviewers look for failures beyond the acceptance criteria and recheck fixes.
+- **Checkpointing**: delegated and resumable runs save progress under `.super-team/` in the checkout. Short solo tasks can keep notes in chat.
 
 Each of these holds up on its own. Whether they still pay off when you stack all of them, or whether coordination cost eats the gains, is what the benchmark is for. [docs/background.md](docs/background.md) collects the research behind each pattern and the arguments against multi-agent setups.
 

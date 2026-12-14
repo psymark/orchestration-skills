@@ -1,19 +1,25 @@
 # Checkpoint and recovery
 
-Copy [state.yaml](../assets/state.yaml) to the project’s local run directory, defaulting to `.super-team/<run-id>/state.yaml`. Keep run files outside the product diff. One orchestrator writes the checkpoint by atomic rename from a temporary file in the same directory.
+Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. Short solo tasks can keep these notes in chat. If the task grows, create a checkpoint from the original notes and subsequent decisions as soon as delegation or a long run becomes likely. Never treat later edits as the starting state.
+
+For planned delegation or resumable work, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Default to `.super-team/<run-id>/state.yaml` at the checkout root. Keep logs and artifacts alongside the checkpoint.
+
+If Git doesn't already ignore `.super-team/`, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
 
 ## During the run
 
-- **Start.** Pin the agreed brief and acceptance criteria. Record the target checkout, baseline, and paths and fingerprints of pre-existing user edits. Isolate overlapping changes. Save lane ownership, prerequisites and required checks before dispatch.
-- **Dispatch and return.** Before dispatch, save the attempt ID, role, lane or review area, round, input candidate, and status. Add the runtime agent ID when available. On return, record the artifact or check result with its command or scenario and observed evidence. Identify checked content by commit or reproducible snapshot including relevant uncommitted and untracked files. Retain artifacts through completion.
-- **Rounds and findings.** Advance the verification or review round for a new candidate. A retry on the same candidate gets a new attempt ID in that round. Link each finding to its source attempt, owner, fix and passing recheck, or the caller’s explicit acceptance. Invalidate affected checks when inputs change. Record why any reused evidence covers the new candidate.
-- **Integration.** Before applying a lane, save its artifact, target checkout, intended operation, and starting candidate in `integration.pending_operation`. Clear it in the same checkpoint that records the outcome and resulting candidate.
-- **Progress.** Save the next action at each handoff or phase change. Track the overall phase (`implementation`, `integration`, `review`, `blocked`, `complete`) separately from each lane’s status (`pending`, `building`, `verifying`, `verified`, `integrated`, `blocked`). Save the resume phase when blocked.
+Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings. Update `mode` to reflect actual delegation. Any builder makes the run delegated implementation. Delegating only verification or review counts as review-only.
+
+- Before dispatch, record ownership, dependencies, checkout and base revision or manifest. Add agent IDs when available. Track work from pending to running to done. On return, identify each builder's output by commit, patch or checkout plus manifest.
+- Record required checks and review areas as pending when selected, before dispatching affected work. Distinguish automated checks, lane verification, integration verification and specialist review. Record commands, scenarios and observed results. Mark omitted planned checks with a reason, using `skipped` for optional checks and `blocked` for required ones. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
+- Before merging or applying a patch, record source, target, operation and starting state. Clear it alongside the outcome and resulting version. Reset affected checks to pending when inputs change.
+- Link each open finding to its reporter or originating check and fix owner. Record a verified fix, disproof with evidence or explicit caller acceptance.
+- Set run status to `blocked` with the missing input, `active` when continuing and `complete` only after final acceptance.
 
 ## On resume
 
-Open the supplied checkpoint or the unique matching active run. Compare the pinned spec, actual checkout, preserved user edits, and lane artifacts with recorded inputs before trusting earlier passes.
+Open the supplied checkpoint or the unique matching active or blocked run for this checkout and brief. Skip completed runs. Preserve version 1 in place, including lanes, attempts, `integration.pending_operation`, required checks, `review.required_lenses`, `phase` and `blocker.resume_phase`.
 
-Reconcile outstanding attempts with live agent status and recovered artifacts. Before reassigning a writer, establish that the old writer has stopped, use an isolated checkout, or wait. Rerun checks with missing evidence.
+Compare the brief, checkout, user edits, live writers and each builder's base and artifact with recorded state. Confirm previous writers stopped before reassignment or isolate replacements. Reconcile pending operations against history and working files before retrying. Preserve ambiguous changes and block conflicting work.
 
-For a pending integration, compare history, working files, and any in-progress merge with the recorded baseline and lane artifact before retrying. If ownership of changes is unclear, reconstruct in isolation or record a blocker. Continue from the earliest unmet dependency or check, preserving earlier rounds.
+Invalidate checks affected by changed inputs or missing evidence. Continue from the earliest unmet dependency or check.
