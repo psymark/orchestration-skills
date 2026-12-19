@@ -2,7 +2,7 @@
 
 ## Worker evidence
 
-Use a unique `.super-team/<run-id>/` directory for delegation and checkpointing. Share it across workers when accessible. Before writing evidence, ensure Git ignores `.super-team/` in that checkout. Include this instruction in worker briefs. Where needed, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests.
+Use a unique `.super-team/<run-id>/` directory for delegation and checkpointing. Share it across workers when accessible. Tell verifiers to stay out of other workers' evidence directories until they record their cases and expected results. Before writing evidence, ensure Git ignores `.super-team/` in that checkout. Include this instruction in worker briefs. Where needed, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests.
 
 Give each worker a separate directory under the run and record its agent ID there when available. For each attempt, record the requested model, tier, effort and any escalation reason in worker evidence. Note unavoidable inheritance. Record runtime-confirmed settings separately. Share paths accessible to the recipient, copying artifacts across isolated checkouts as needed. Verifiers and reviewers may write evidence and isolated test outputs where permitted, but must leave product files unchanged. If a worker cannot write evidence, have the lead capture its output directly to a file when possible. Otherwise have it return concise supporting evidence for the lead to save. Record the tested commit or input manifest with every check, including evidence captured by the lead.
 
