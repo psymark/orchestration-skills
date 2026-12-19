@@ -37,8 +37,8 @@ See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds th
 The lead keeps the five stages even on solo tasks. Workers get scoped briefs and return concise results with links to detailed evidence. The lead searches those files as needed.
 
 - **Plan** around shared contracts and assign independent work only when it justifies the cost.
-- **Build + verify** pairs builders with independent verifiers. Verifiers record cases and expected results from the agreed spec before reading the author's changes or conclusions. The lead may verify a simple, low-risk lane directly if a deterministic check covers the entire change.
-- **Integrate** in dependency order and verify the combined workflow. A lane verifier can check the integrated result if they authored none of the changes and recorded integration cases before lane verification began.
+- **Build + verify** pairs builders with independent verifiers. The lead may verify a simple, low-risk lane directly if a deterministic check covers the entire change.
+- **Integrate** in dependency order and verify the combined workflow. A lane verifier can check the integrated result if they authored none of the changes.
 - **Review** consequential risks independently. One reviewer can also verify the integrated version.
 - **Repair** findings with the original author and repeat affected checks.
 
