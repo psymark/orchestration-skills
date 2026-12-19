@@ -1,17 +1,23 @@
-# Checkpoint and recovery
+# Worker evidence and recovery
 
-Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. Short solo tasks can keep these notes in chat. If the task grows, create a checkpoint from the original notes and subsequent decisions as soon as delegation or a long run becomes likely. Never treat later edits as the starting state.
+## Worker evidence
 
-For planned delegation or resumable work, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Default to `.super-team/<run-id>/state.yaml` at the checkout root. Keep logs and artifacts alongside the checkpoint.
+Use a unique `.super-team/<run-id>/` directory for delegation and checkpointing. Share it across workers when accessible. Before writing evidence, ensure Git ignores `.super-team/` in that checkout. Include this instruction in worker briefs. Where needed, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests.
 
-If Git doesn't already ignore `.super-team/`, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
+Give each worker a separate directory under the run and record its agent ID there when available. Share paths accessible to the recipient, copying artifacts across isolated checkouts as needed. Verifiers and reviewers may write evidence and isolated test outputs where permitted, but must leave product files unchanged. If a worker cannot write evidence, have the lead capture its output directly to a file when possible. Otherwise have it return concise supporting evidence for the lead to save. Record the tested commit or input manifest with every check, including evidence captured by the lead.
 
-## During the run
+## When to checkpoint
+
+Create `state.yaml` from [the template](../assets/state.yaml) in the run directory before edits for planned handoffs to another lead, cross-session work or multiple delegated builders. Otherwise evidence files suffice regardless of verifier or reviewer count.
+
+Record the brief, acceptance criteria, checkout, starting revision and fingerprints of existing changes. If the run grows, checkpoint the original baseline and subsequent decisions before a second builder starts, a change of lead or a planned pause.
+
+## During a checkpointed run
 
 Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings. Update `mode` to reflect actual delegation. Any builder makes the run delegated implementation. Delegating only verification or review counts as review-only.
 
 - Before dispatch, record ownership, dependencies, checkout and base revision or manifest. Add agent IDs when available. Track work from pending to running to done. On return, identify each builder's output by commit, patch or checkout plus manifest.
-- Record required checks and review areas as pending when selected, before dispatching affected work. Distinguish automated checks, lane verification, integration verification and specialist review. Record commands, scenarios and observed results. Mark omitted planned checks with a reason, using `skipped` for optional checks and `blocked` for required ones. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
+- Record required checks and review areas as pending when selected, before dispatching affected work. Distinguish automated checks, lane verification, integration verification and specialist review. For combined checks, list every requirement covered. Record commands, scenarios and observed results. Mark omitted planned checks with a reason, using `skipped` for optional checks and `blocked` for required ones. Keep custom probes. Identify inputs by commit or manifest covering relevant edits, untracked files, dependencies and environment. Save patches including new files or snapshots when needed for reconstruction or isolation.
 - Before merging or applying a patch, record source, target, operation and starting state. Clear it alongside the outcome and resulting version. Reset affected checks to pending when inputs change.
 - Link each open finding to its reporter or originating check and fix owner. Record a verified fix, disproof with evidence or explicit caller acceptance.
 - Set run status to `blocked` with the missing input, `active` when continuing and `complete` only after final acceptance.
