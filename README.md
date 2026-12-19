@@ -1,6 +1,6 @@
 # orchestration-skills
 
-These skills help a lead coding agent coordinate workers as needed.
+One lead session coordinates a team of coding agents through planning, building, integration, review and repair.
 
 Each skill here is a hypothesis about what a good team looks like. We test those hypotheses with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench), which runs a skill and a set of baselines on the same coding tasks and grades them with hidden acceptance tests. A skill earns its place by beating simpler setups on success, cost and time, not by sounding sophisticated.
 
@@ -10,7 +10,7 @@ Each skill here is a hypothesis about what a good team looks like. We test those
 
 | Skill | What it does |
 | --- | --- |
-| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Works solo by default and delegates independent work or consequential review when useful. |
+| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Delegates independent work when useful and assigns independent reviewers to consequential risks. |
 
 Small changes can stay with the lead. A change to a critical calculation may still need an independent reviewer even if it touches only one file.
 
@@ -34,15 +34,15 @@ See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds th
 
 ## The patterns, and the open question
 
-The lead runs routine checks directly. When model selection is available, the lead chooses from eligible models at low reasoning effort. Lightweight models handle lookups and mechanical edits. General coding models handle implementation and review. Escalation requires evidence of a reasoning limitation.
+The lead keeps the five stages even on solo tasks. Workers get scoped briefs and return concise results with links to detailed evidence. The lead searches those files as needed.
 
-- **Lanes** give builders separate paths and shared contracts. Group related work under one owner.
-- **Self-review** requires each author to check for unnecessary complexity and duplication before handoff.
-- **Integration** stays with the lead, who checks the combined workflow and relevant regressions.
-- **Independent review** combines verification and failure testing in one read-only pass for consequential risks.
-- **Checkpointing** saves resumable runs and runs with multiple delegated builders under `.super-team/`. Short runs can use chat notes.
+- **Plan** around shared contracts and assign independent work only when it justifies the cost.
+- **Build** with targeted tests and a self-review for duplication and unnecessary complexity.
+- **Integrate** in dependency order and verify the combined workflow.
+- **Review** consequential risks independently. One reviewer can also verify the integrated version.
+- **Repair** findings with the original author and repeat affected checks.
 
-The benchmark measures when these patterns justify their coordination costs. [docs/background.md](docs/background.md) collects the research behind each pattern and the arguments against multi-agent setups.
+Each of these holds up on its own. Whether they still pay off when you stack all of them, or whether coordination cost eats the gains, is what the benchmark is for. [docs/background.md](docs/background.md) collects the research behind each pattern and the arguments against multi-agent setups.
 
 ## Credits
 

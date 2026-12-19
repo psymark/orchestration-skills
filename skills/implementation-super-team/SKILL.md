@@ -1,24 +1,22 @@
 ---
 name: implementation-super-team
-description: Implement an agreed spec when the caller requests an implementation super team or resumes a team run.
+description: Implement an agreed spec with coordinated builders, independent verification and specialist review. Use when the caller requests an implementation super team or resumes a run.
 ---
 
 # Implementation Super Team
 
-Lead integration and acceptance here. Honor supplied lanes, ownership, model settings and checks. Resolve consequential scope or shared design changes with the caller before affected work.
+Lead from this chat. Own integration and final acceptance. Follow supplied *Implementation lanes*. Ask the caller about unresolved scope changes or consequential shared design choices before dispatching affected work.
 
-**Default to solo.** Note the brief, acceptance criteria, starting revision and existing changes. Keep short runs in chat. For resumable work or multiple delegated builders, [checkpoint](references/checkpoints.md) before editing. If the run grows, carry forward the original baseline.
+**Keep context lean.** Start workers with fresh context where supported. Send the goal, owned paths, relevant references and checks. Have workers save detailed findings, commands and logs under `.super-team/<run-id>/<worker>/` outside product changes. Ask them to return only the outcome, blockers, evidence paths and one line per finding with line references. Search the cited files and read only the excerpts needed to decide or verify. After compaction, reconcile notes or state with files and active agents before dispatching.
 
-**Delegate selectively.** Delegate only when authorized and independent judgment or parallel progress justifies the cost. Group related tasks under one owner. Avoid nested delegation. Agree on shared contracts and isolate overlapping writes, including test outputs.
+**Match cost to the task.** Run routine checks directly. Where supported, start workers at low reasoning effort. Prefer lightweight models for lookups and mechanical edits, general coding models for implementation and review. Escalate only the affected task when evidence shows a reasoning limitation.
 
-**Keep context lean.** Start workers with fresh context where supported. Send the goal, owned paths, baseline, relevant references and checks. Include the build instructions below for builders. Request concise results, commands, evidence paths and blockers. Reuse reported evidence unless missing, doubtful or invalidated by changes.
+1. **Plan.** Before editing, record the brief, baseline and pre-existing changes. Identify risks and required checks, including relevant regressions. Without assigned lanes, handle small or tightly coupled work directly. Delegate only when authorized and independent judgment or parallel progress justifies the cost. Group related work under one owner. [Checkpoint](references/checkpoints.md) resumable runs and runs with multiple delegated builders. Preserve the original baseline if the run grows.
+2. **Build.** Stabilize shared contracts. Assign deliverables, starting revisions, paths, prerequisites and targeted tests. Sequence or isolate overlapping writes, including test outputs. Include self-review in builder briefs and apply it to your own diff. Before handoff, reuse results from the owning module, remove duplicate calculations or state, simplify interfaces where worthwhile and rerun affected checks.
+3. **Integrate.** Combine changes in dependency order. Check the integrated version against the spec through real entry points, test cross-lane contracts and run relevant regressions. After delegated implementation, ensure an independent check. The lead can verify changes they did not author.
+4. **Review.** For consequential risks, including in lead-written code, assign an independent read-only reviewer to challenge assumptions and probe failures. One reviewer can also verify the same integrated version. Add a specialist only for a distinct unresolved risk or caller requirement. Require location, impact and reproducible evidence for findings.
+5. **Repair.** Resume original authors for fixes. Isolate repairs or wait for checks to finish. Reintegrate fixes, add regression tests and recheck affected behavior. Repeat full verification or review when required or when shared changes invalidate earlier evidence. After two unsuccessful attempts on one finding, reassess the approach.
 
-**Match cost to the task.** Run routine checks directly. Where supported, select the cheapest capable worker model allowed by local policy and start at low reasoning effort. Prefer lightweight models for lookups and mechanical edits, general coding models for implementation and review. Escalate only the affected task when evidence shows a reasoning limitation.
+Complete all deliverables and pass required checks on the final version. Fix and recheck findings, disprove them with evidence or obtain caller acceptance. Reuse evidence only for unchanged inputs.
 
-**Build simply.** Keep business rules and derived values with their agreed owners. Reuse exposed results. Before handoff or integration, the lead and builders review their own diffs for duplicate state or calculations, unnecessary abstractions and overly complex interfaces. Simplify where worthwhile and rerun affected checks.
-
-**Verify the integrated result.** Run required checks and relevant regressions through real entry points. For consequential risks, use one authorized independent read-only worker to verify behavior and probe failure cases together. Request location, impact and reproducible evidence. Add a separate specialist only for a distinct unresolved risk or caller requirement.
-
-**Repair selectively.** Resume original authors where practical. Add regression coverage and recheck affected behavior after integration. Repeat full checks only as required or for cross-cutting changes or invalidated evidence. After two failed attempts on one finding, reassess the approach. Resolve findings by verified fix, evidence or explicit caller acceptance.
-
-After interruption, reconcile notes or state with files and active workers before continuing. Report mode, workers and models used when known, check results, reasons for omissions, blockers and any checkpoint path. Claim completion only when all deliverables and required checks pass.
+Report actual mode (solo, review-only or delegated implementation), independent checks run, reasons for omitted planned checks, evidence and any checkpoint path. Record blockers and next actions.

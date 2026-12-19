@@ -1,12 +1,12 @@
 # Checkpoint and recovery
 
-Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. If a short run grows, checkpoint the original notes and subsequent decisions before dispatching a second builder or handing off. Never treat later edits as the starting state.
+Before edits, note the brief and acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. If a short run grows, checkpoint the original notes and subsequent decisions before dispatching a second builder or pausing for later resumption. Never treat later edits as the starting state.
 
-For resumable work or multiple delegated builders, create the checkpoint before edits. Start new checkpoints from [state.yaml](../assets/state.yaml). Set a unique run ID. Default to `.super-team/<run-id>/state.yaml` at the checkout root. Keep logs and artifacts alongside the checkpoint.
+For delegated or resumable work, use `.super-team/<run-id>/` at the checkout root with a unique run ID. Assign each worker a distinct evidence path there. For resumable work or multiple delegated builders, create `state.yaml` from [the template](../assets/state.yaml) before edits. Short runs with a single worker can use evidence files alone.
 
 If Git doesn't already ignore `.super-team/`, create `.super-team/.gitignore` containing `*` without overwriting existing files. Exclude run files from staging, product diffs and input manifests. Read-only workers may write logs and isolated test outputs but must leave product files unchanged.
 
-## During the run
+## During a checkpointed run
 
 Only the lead updates state. Replace it atomically via a temporary file in the same directory. Save decisions, evidence links and next action at handoffs, findings, integration and stops. Use stable IDs for work, checks and findings. Update `mode` to reflect actual delegation. Any builder makes the run delegated implementation. Delegating only verification or review counts as review-only.
 
