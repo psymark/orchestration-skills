@@ -7,10 +7,10 @@ checkout: null
 baseline: null
 preexisting_changes: []  # path, fingerprint, preserved copy if needed
 decisions: []
-work: []                 # id, owner, agent ID, scope, paths, dependencies, base, checkout, artifact, status
+work: []                 # id, owner, agent ID, attempts (model, tier, effort, escalation reason), scope, paths, dependencies, base, checkout, artifact, status
 candidate: null          # commit or manifest
 pending_operation: null  # operation, source, target, starting state
-checks: []               # id, kind, requirement, owner, agent ID, status, reason, checked inputs, command or scenario, result, evidence
+checks: []               # id, kind, requirement, owner, agent ID, attempts (model, tier, effort, escalation reason), status, reason, checked inputs, command or scenario, result, evidence
 findings: []             # id, location, impact, evidence, reporter agent ID or check ID, fix owner, status, fix and recheck or caller acceptance
 blocker: null
 next_action: Define shared contracts, ownership and required checks.
