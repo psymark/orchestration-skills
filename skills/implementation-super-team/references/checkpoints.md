@@ -4,13 +4,13 @@
 
 For delegation or checkpointing, create a unique `.super-team/<run-id>/` at the checkout root. If Git doesn't ignore `.super-team/`, create `.super-team/.gitignore` containing `*` without overwriting existing files. Keep run files out of staging, product diffs and input manifests.
 
-Give each worker a separate directory under the run and record its agent ID there when available. Share paths accessible to the recipient, copying artifacts across isolated checkouts as needed. Verifiers and reviewers may write evidence and isolated test outputs where permitted, but must leave product files unchanged. If a worker cannot write evidence, have the lead capture its output directly to a file when possible. Otherwise have it return concise supporting evidence for the lead to save.
+Give each worker a separate directory under the run and record its agent ID there when available. Share paths accessible to the recipient, copying artifacts across isolated checkouts as needed. Verifiers and reviewers may write evidence and isolated test outputs where permitted, but must leave product files unchanged. If a worker cannot write evidence, have the lead capture its output directly to a file when possible. Otherwise have it return concise supporting evidence for the lead to save. Record the tested commit or input manifest with every check, including evidence captured by the lead.
 
 ## When to checkpoint
 
 Create `state.yaml` from [the template](../assets/state.yaml) in the run directory before edits for planned handoffs to another lead, cross-session work or multiple delegated builders. Otherwise evidence files suffice regardless of verifier or reviewer count.
 
-Record the brief, acceptance criteria, checkout, starting revision and fingerprints of existing changes. Preserve originals or isolate overlapping work. If the run grows, checkpoint the original baseline and subsequent decisions before a second builder starts, a change of lead or a planned pause.
+Record the brief, acceptance criteria, checkout, starting revision and fingerprints of existing changes. If the run grows, checkpoint the original baseline and subsequent decisions before a second builder starts, a change of lead or a planned pause.
 
 ## During a checkpointed run
 
