@@ -1,6 +1,6 @@
 # orchestration-skills
 
-One lead session coordinates a team of coding agents through planning, building, integration, review and repair.
+One lead session coordinates a team of coding agents through Plan, Build + verify, Integrate, Review and Repair.
 
 Each skill here is a hypothesis about what a good team looks like. We test those hypotheses with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench), which runs a skill and a set of baselines on the same coding tasks and grades them with hidden acceptance tests. A skill earns its place by beating simpler setups on success, cost and time, not by sounding sophisticated.
 
@@ -37,7 +37,7 @@ See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds th
 The lead keeps the five stages even on solo tasks. Workers get scoped briefs and return concise results with links to detailed evidence. The lead searches those files as needed.
 
 - **Plan** around shared contracts and assign independent work only when it justifies the cost.
-- **Build** with targeted tests and self-review. An independent verifier checks each delegated lane and complex or consequential lead-written work before integration.
+- **Build + verify** pairs builders with independent verifiers. The lead may verify a simple, low-risk lane directly if a deterministic check covers the entire change.
 - **Integrate** in dependency order and verify the combined workflow. A lane verifier can check the integrated result if they authored none of the changes.
 - **Review** consequential risks independently. One reviewer can also verify the integrated version.
 - **Repair** findings with the original author and repeat affected checks.
