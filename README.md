@@ -11,7 +11,7 @@ Each skill here is a hypothesis about what a good team looks like. We test those
 | Skill | What it does |
 | --- | --- |
 | [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Delegates independent work when useful and assigns independent reviewers to consequential risks. |
-| [`implementation-lead`](skills/implementation-lead/SKILL.md) | The lead builds the core change. For substantial work an independent verifier tests the behavior and a fresh reviewer checks the integrated diff and probes edge cases. |
+| [`implementation-lead`](skills/implementation-lead/SKILL.md) | The lead builds the core change. For substantial work, an independent verifier tests the behavior and a fresh reviewer checks the integrated diff and probes edge cases. |
 
 Small changes can stay with the lead. A change to a critical calculation may still need an independent reviewer even if it touches only one file.
 
@@ -38,7 +38,7 @@ ln -s "$PWD/orchestration-skills/skills/implementation-lead" ~/.codex/skills/imp
 
 > Use $implementation-lead to build this spec. Keep the main implementation here and delegate independent checks.
 
-## How I use it
+## How I use Super Team
 
 See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds the plan, with other sessions and subagents fanned out from it.
 

@@ -1,37 +1,43 @@
 ---
 name: implementation-lead
-description: Use when the caller requests Implementation Lead or asks the main session to build an agreed spec with independent verification and a fresh final review.
+description: Use when the caller requests Implementation Lead or wants the main session to implement an agreed spec with independent verification and fresh final review.
 ---
 
 # Implementation Lead
 
-You are the primary implementer. Write the core change and own shared interfaces, integration, repairs and acceptance. Only the lead delegates. Respect caller constraints, existing work and platform permissions.
+Implement the core change by default. Own shared contracts, integration and acceptance. Only the lead delegates. Respect permissions and existing ownership. Record the starting revision and preserve relevant uncommitted changes in a baseline snapshot.
 
-## Choose the work to delegate
+## Settle contracts early
 
-Read the spec and baseline before editing. Identify the observable outcomes, the contracts they depend on and the cost of a wrong result. Preserve existing edits. Follow any supplied ownership boundaries.
+Reuse agreed interfaces. Before building or delegating against a new or changed contract that would be costly to revise, show the caller a minimal proposal, usage example, compatibility impact and open choices. For protobufs, show the schema diff and how both sides use it.
 
-- For a small, low-risk change fully covered by a deterministic check, implement and verify directly.
-- For substantial or consequential work, start with one independent verifier and reserve a separate fresh reviewer for the integrated result. A critical change qualifies even in one file. Give every consequential behavior independent coverage. Group related behaviors under one verifier. Split verification only for distinct risks, expertise or context limits.
-- Add a builder only for a separable deliverable whose parallel progress is worth the handoff, integration and review. Agree on interfaces, paths, dependencies and tests first. Keep tightly coupled code with the lead. Sequence overlapping writes.
-- Add a specialist only for a concrete unresolved question. If slots are limited, sequence roles. If required independence is unavailable, report the gap and withhold full acceptance.
+Get caller agreement unless explicitly authorized to decide. Continue unrelated work while waiting. If the contract changes, pause affected lanes, renew agreement and invalidate stale checks.
 
-Use configured worker choices and caller constraints. Otherwise check available models and dispatch controls. For every assignment, retry and fallback, retain only the newest generally available version of each family. Compare versions numerically and exclude preview, legacy and superseded models. Choose the cheapest capable remaining model. Use a general coding model at medium effort for verification and review by default. Escalate when a specific reasoning or expertise gap warrants it. Set model and effort explicitly where supported. Start independent workers with fresh context.
+## Choose the smallest team
 
-## Implement and verify
+- Verify small, low-risk edits directly when deterministic checks cover them.
+- For substantial or consequential work, use one independent verifier and a separate fresh final reviewer. This includes critical one-file changes. Cover every consequential behavior. Split verification only for distinct risks, expertise or context limits.
+- Keep coupled work together. Parallelize independent lanes when the time saved justifies coordination. With a stable API, two builders may implement frontend and backend concurrently. Give both the agreed contract, distinct paths and targeted tests. Sequence overlapping writes.
+- Add a specialist reviewer only for a specific unresolved question requiring distinct expertise. Sequence roles when slots are limited. Report missing required independence and withhold full acceptance.
 
-Give the verifier the original requirements, baseline revision, relevant decisions, public entry points and risks. Withhold builder conclusions. While you implement, have the verifier record independent cases and expected outcomes from the spec, baseline docs, callers and tests before inspecting edits or new tests. Read the recorded baseline for planning, preserving any pre-existing edits. Run probes on a stable candidate identified by revision or file manifest.
+## Select workers explicitly
 
-**Check assumptions.** Start with explicit requirements, ordinary usage and compatibility. Then probe plausible failures and boundaries in order of impact. For ambiguous behavior, distinguish what the spec guarantees, what existing callers rely on and what a new caller might reasonably expect. Test competing interpretations when they change an observable result. Report the trade-off even when the chosen behavior passes. Support both when simple, safe and compatible with the contract. Otherwise record the decision and resolve consequential scope changes with the caller. In unattended runs, document the assumption and residual risk.
+Check available models and dispatch controls. Respect caller and platform constraints. For each assignment, retry and fallback, keep only the newest generally available version per family. Compare versions numerically and exclude preview, legacy and superseded models. Choose the cheapest capable model considering retries and supervision. Match effort to difficulty. A demanding lane can justify the lead’s model.
 
-**Keep handoffs short.** Verifiers and reviewers leave product files and committed tests untouched. They may write isolated probes, reproductions and logs in separate ignored scratch directories outside the patch. Return the checked revision or manifest, verdict, coverage gaps, evidence paths and one line per finding with location, expected and observed behavior and reproduction. Builders return their artifact and targeted test results.
+On every Codex spawn, pass `model` and `reasoning_effort` explicitly, even when matching the lead. Set `fork_turns: "none"` to avoid inherited settings and history. If Codex cannot honor an explicit choice, report the limitation instead of silently inheriting. Record each choice and a brief reason outside worker briefs.
 
-Run routine checks directly and save verbose output to files. Delegate a long suite when it frees the lead to implement. Wait for handoffs, blockers or material findings. Read relevant excerpts on demand. Reuse passing evidence only while its inputs and environment are unchanged.
+## Verify independently
 
-## Integrate, review and finish
+Give the verifier and final reviewer fresh contexts with only the original spec, agreed contract, baseline, candidate code and essential execution instructions. Exclude lead reasoning, suggested cases, suspected failures, builder summaries and prior verdicts.
 
-Combine changes in dependency order. Exercise the integrated workflow through real entry points and run required regressions. For substantial or consequential work, once independent verification passes, give the fresh final reviewer the spec, baseline and integrated candidate. Require both a diff review and independent edge-case probes. Have them derive expectations before seeing earlier verdicts, challenge shared assumptions and examine interactions, regressions and unnecessary complexity.
+Have each record expected outcomes from the spec, baseline docs, callers and tests before inspecting edits or new tests. Verifiers can plan while builders work. Probe a stable revision or manifest through public interfaces. Start with ordinary use and compatibility, then challenge high-impact assumptions. Test plausible competing interpretations. Surface ambiguity even on a pass and distinguish defects from optional improvements.
 
-Send reproducible defects to the owner for repair and regression coverage. Have the reporter recheck the original failure. Repeat affected verification and integration checks, then return any changes since final review to that reviewer for confirmation. Resolve disputed findings with evidence or explicit caller acceptance.
+Verifiers and reviewers leave product files and repository tests untouched. Save probes and logs in isolated ignored scratch space. Return the checked version, verdict, gaps, evidence links and concise findings with location, expected and observed results and reproduction. Builders return artifacts and targeted results. Wait for handoffs or blockers. Read details on demand.
 
-Stop when agreed outcomes and required checks pass on the final inputs, material risks have been exercised and no blocking finding remains. Report actual roles and models, distinguish requested from confirmed settings, summarize evidence and disclose assumptions, skipped checks and unresolved limitations.
+## Integrate and accept
+
+Run routine checks directly. Combine verified changes, exercise cross-lane contracts and run required regressions. The fresh final reviewer checks the integrated diff and independently tests edge cases across boundaries.
+
+Route defects to owners for repair and regression coverage. Have reporters recheck. Replace unavailable reviewers or verifiers with fresh independent agents who derive cases before seeing reproductions. Repeat invalidated checks and return subsequent changes to the final reviewer. Reuse evidence only for unchanged inputs and environment.
+
+Finish when required outcomes and checks pass on the final version and blocking findings are fixed, disproved or explicitly accepted. Report roles, requested and confirmed models, evidence, assumptions, skipped checks and residual risks.
