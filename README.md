@@ -2,15 +2,16 @@
 
 One lead session coordinates a team of coding agents through Plan, Build + verify, Integrate, Review and Repair.
 
-Each skill here is a hypothesis about what a good team looks like. We test those hypotheses with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench), which runs a skill and a set of baselines on the same coding tasks and grades them with hidden acceptance tests. A skill earns its place by beating simpler setups on success, cost and time, not by sounding sophisticated.
+Each skill here is a hypothesis about what a good team looks like. We test those hypotheses with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench), which runs a skill and a set of baselines on the same coding tasks and grades them with hidden acceptance tests. We compare success, cost and time against simpler setups.
 
-> **Status: early.** One skill, being refined as the benchmark results come in. Not published to any marketplace yet.
+> **Status: early.** Both workflows are experimental. Not published to any marketplace yet.
 
 ## Skills
 
 | Skill | What it does |
 | --- | --- |
 | [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Delegates independent work when useful and assigns independent reviewers to consequential risks. |
+| [`implementation-lead`](skills/implementation-lead/SKILL.md) | The lead builds the core change. For substantial work an independent verifier tests the behavior and a fresh reviewer checks the integrated diff and probes edge cases. |
 
 Small changes can stay with the lead. A change to a critical calculation may still need an independent reviewer even if it touches only one file.
 
@@ -28,11 +29,20 @@ ln -s "$PWD/orchestration-skills/skills/implementation-super-team" ~/.claude/ski
 
 Then, in a session that already has an agreed spec, ask for it: *"Use an implementation super team to build this spec."* The skill also ships an `agents/openai.yaml`, so Codex can pick it up from `~/.codex/skills` (or wherever your Codex install reads skills from).
 
+To use Implementation Lead in Codex, run these commands from the same directory where you ran `git clone`.
+
+```bash
+mkdir -p ~/.codex/skills
+ln -s "$PWD/orchestration-skills/skills/implementation-lead" ~/.codex/skills/implementation-lead
+```
+
+> Use $implementation-lead to build this spec. Keep the main implementation here and delegate independent checks.
+
 ## How I use it
 
 See [docs/how-i-use-it.md](docs/how-i-use-it.md): one main session that holds the plan, with other sessions and subagents fanned out from it.
 
-## The patterns, and the open question
+## Super Team patterns and the open question
 
 The lead keeps the five stages even on solo tasks. Workers get scoped briefs and return concise results with links to detailed evidence. The lead searches those files as needed.
 
