@@ -24,7 +24,7 @@ description: Use when the caller requests Implementation Lead or wants the main 
 
 - Record the baseline and preserve existing edits. For delegated work, keep one shared note outside the source tree. Update it at handoffs or pauses with the contract, owners, progress, open findings, evidence links and next steps.
 - Resume the original builders for fixes. After a context reset, check the note against the live diff and active workers before continuing.
-- Give the verifier and reviewers fresh, read-only sessions with the spec, agreed contract, baseline, completed change and run instructions. Omit builder reasoning, suggested cases and prior verdicts. Keep test output outside the source tree.
+- Start each verifier and reviewer in a fresh, read-only session with the spec, agreed contract, baseline, completed change and run instructions. Omit builder reasoning, suggested cases and prior verdicts. Keep test output outside the source tree.
 
 ## Verify the whole change
 
@@ -44,9 +44,9 @@ Start separate read-only reviewers in parallel on the same verified version. Eac
 
 - Block only on reproducible spec or contract failures, regressions, broken builds, failed required checks or concrete security, privacy or data-loss risks. Require a location, expected and observed behavior and realistic evidence. For sensitive risks, document the failure path if a safe probe is unavailable.
 - The lead evaluates each proposed simplification. Before acceptance, the owning builder applies every low-risk simplification with a clear maintenance benefit. Skip speculative refactors and stylistic preferences.
-- Where practical, collect findings from parallel reviewers before editing. Group compatible fixes and simplifications into one repair pass so reviewers recheck the same revision.
+- Wait for all active reviewers and checks on the current revision to finish before editing it. Investigate and reproduce findings in the meantime without changing that revision. Group compatible fixes and simplifications into one repair pass.
 - Before editing, the owning builder reproduces the blocker or, if a sensitive risk cannot be reproduced safely, validates the documented failure path against the code or configuration.
 - Challenge unsupported findings with evidence and add regression coverage for fixes. After two failed attempts on one finding, stop retrying, reassess and escalate unresolved decisions to the caller.
-- Have each reporter recheck the fixes for their findings. Repeat only the verification and reviews affected by the changes. Reuse evidence only for unchanged inputs and environment.
+- Resume the original verifier and reviewers to repeat affected checks and reviews. Have each reporter recheck fixes for their findings. Use a fresh worker for a recheck only if the original is unavailable, its context is stale or independent arbitration is needed. Reuse evidence only for unchanged inputs and environment.
 - Accept when required checks and reviews cover the final version and blockers are fixed, disproved or explicitly accepted by the caller. Withhold acceptance if required checks or independent reviews are missing.
 - Return short bullets with outcomes, blockers, evidence links and remaining risks.
