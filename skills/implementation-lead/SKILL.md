@@ -34,10 +34,8 @@ description: Use when the caller requests Implementation Lead or wants the main 
 
 ## Review after verification
 
-Start separate read-only reviewers in parallel on the same verified version. Each inspects the diff and probes risks in their area.
-
-Limit specialist review to three rounds. The initial parallel review counts as round one. Each recheck of a revised version counts as one more round, regardless of how many reviewers participate.
-
+- Start separate read-only reviewers in parallel on the same verified version. Each inspects the diff and probes risks in their area.
+- Limit specialist review to three rounds. The initial parallel review counts as round one. Each recheck of a revised version counts as one more round, regardless of how many reviewers participate.
 - **Logic** checks correctness, edge cases and failure handling across affected services and clients.
 - **Simplicity** checks for unnecessary complexity, duplication and avoidable abstractions. Explain the concrete maintenance benefit of each proposed simplification.
 - **User experience** joins for web changes. Walk the user journey and check clarity, feedback, accessibility and layout at relevant screen sizes.
