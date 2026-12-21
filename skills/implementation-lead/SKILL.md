@@ -16,6 +16,7 @@ description: Use when the caller requests Implementation Lead or wants the main 
 ## Delegate explicitly
 
 - Only the lead delegates. Start each new worker with fresh context. Explicitly set its model and reasoning effort, even when matching the lead. Avoid inheriting conversation history or model settings.
+- When waiting is the only work left, prefer a long wait that returns on worker updates. Avoid polling for progress.
 - Respect caller and platform constraints. On every assignment, retry and fallback, keep only the newest generally available version per family. Compare versions numerically and exclude preview, legacy and superseded models.
 - Choose the cheapest capable option within each role's requirements. Prefer a lightweight model for isolated read-only probes when it can reliably judge the result.
 
@@ -23,7 +24,7 @@ description: Use when the caller requests Implementation Lead or wants the main 
 
 - Record the baseline and preserve existing edits. For delegated work, keep one shared note outside the source tree. Update it at handoffs or pauses with the contract, owners, progress, open findings, evidence links and next steps.
 - Resume the original builders for fixes. After a context reset, check the note against the live diff and active workers before continuing.
-- Give the verifier and reviewers fresh, read-only sessions with the spec, agreed contract, baseline, completed change and run instructions. Omit builder reasoning, suggested cases and prior verdicts. Keep test output outside the source tree.
+- Start each verifier and reviewer in a fresh, read-only session with the spec, agreed contract, baseline, completed change and run instructions. Omit builder reasoning, suggested cases and prior verdicts. Keep test output outside the source tree.
 
 ## Verify the whole change
 
@@ -33,8 +34,8 @@ description: Use when the caller requests Implementation Lead or wants the main 
 
 ## Review after verification
 
-Start separate read-only reviewers in parallel on the same verified version. Each inspects the diff and probes risks in their area.
-
+- Start separate read-only reviewers in parallel on the same verified version. Each inspects the diff and probes risks in their area.
+- Limit specialist review to three rounds. The initial parallel review counts as round one. Each recheck of a revised version counts as one more round, regardless of how many reviewers participate.
 - **Logic** checks correctness, edge cases and failure handling across affected services and clients.
 - **Simplicity** checks for unnecessary complexity, duplication and avoidable abstractions. Explain the concrete maintenance benefit of each proposed simplification.
 - **User experience** joins for web changes. Walk the user journey and check clarity, feedback, accessibility and layout at relevant screen sizes.
@@ -42,9 +43,11 @@ Start separate read-only reviewers in parallel on the same verified version. Eac
 ## Repair and accept
 
 - Block only on reproducible spec or contract failures, regressions, broken builds, failed required checks or concrete security, privacy or data-loss risks. Require a location, expected and observed behavior and realistic evidence. For sensitive risks, document the failure path if a safe probe is unavailable.
-- The lead evaluates each proposed simplification. Before acceptance, the owning builder applies every low-risk simplification with a clear maintenance benefit. Skip speculative refactors and stylistic preferences.
+- The lead evaluates each proposed simplification. While another review round remains, the owning builder applies every low-risk simplification with a clear maintenance benefit. Skip speculative refactors and stylistic preferences.
+- Wait for all active reviewers and checks on the current revision to finish before editing it. Investigate and reproduce findings in the meantime without changing that revision. Group compatible fixes and simplifications into one repair pass.
 - Before editing, the owning builder reproduces the blocker or, if a sensitive risk cannot be reproduced safely, validates the documented failure path against the code or configuration.
 - Challenge unsupported findings with evidence and add regression coverage for fixes. After two failed attempts on one finding, stop retrying, reassess and escalate unresolved decisions to the caller.
-- Have the reporter recheck fixes. Repeat affected verification and reviews after any fix or simplification. Reuse evidence only for unchanged inputs and environment.
+- Resume the original verifier and reviewers to repeat affected checks and reviews. Have each reporter recheck fixes for their findings. Use a fresh worker for a recheck only if the original is unavailable, its context is stale or independent arbitration is needed. Reuse evidence only for unchanged inputs and environment.
+- After round three, stop the repair loop. Escalate unresolved blockers to the caller and report remaining simplifications as follow-ups. The cap never waives required checks or reviews.
 - Accept when required checks and reviews cover the final version and blockers are fixed, disproved or explicitly accepted by the caller. Withhold acceptance if required checks or independent reviews are missing.
 - Return short bullets with outcomes, blockers, evidence links and remaining risks.
