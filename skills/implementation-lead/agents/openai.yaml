@@ -1,4 +1,4 @@
 interface:
   display_name: "Implementation Lead"
-  short_description: "Build the core change and delegate independent checks"
-  default_prompt: "Use $implementation-lead to implement the agreed spec, verify consequential behavior independently and review the integrated result."
+  short_description: "Lead implementation with verification and domain reviews"
+  default_prompt: "Use $implementation-lead to implement the agreed spec, then have one verifier check the integrated result before independent domain reviews."
