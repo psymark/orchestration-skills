@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Lead"
+  short_description: "Lead implementation with verification and domain reviews"
+  default_prompt: "Use $implementation-lead to implement the agreed spec with independent verification followed by specialist reviews."
