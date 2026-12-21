@@ -1,42 +1,30 @@
 # orchestration-skills
 
-One lead session coordinates a team of coding agents through Plan, Build + verify, Integrate, Review and Repair.
+One lead session coordinates implementation, verification and review of an agreed spec.
 
 Each skill here is a hypothesis about what a good team looks like. We test those hypotheses with [swe-orchestration-bench](https://github.com/psymark/swe-orchestration-bench), which runs a skill and a set of baselines on the same coding tasks and grades them with hidden acceptance tests. We compare success, cost and time against simpler setups.
 
-> **Status: early.** Both workflows are experimental. Not published to any marketplace yet.
+> **Status: early.** Both workflows are experimental. Neither is published to a marketplace yet.
 
 ## Skills
 
 | Skill | What it does |
 | --- | --- |
-| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Implements an agreed spec with one integration owner. Delegates independent work when useful and assigns independent reviewers to consequential risks. |
-| [`implementation-lead`](skills/implementation-lead/SKILL.md) | The lead builds the backend and services. One verifier tests the integrated change before Logic and Simplicity reviewers check it. Web changes also get UX review. |
-
-With Super Team, small changes can stay with the lead. A change to a critical calculation may still need an independent reviewer even if it touches only one file.
+| [`implementation-super-team`](skills/implementation-super-team/SKILL.md) | Delegates independent work when useful. The lead can verify simple, low-risk changes directly and assigns independent reviewers to consequential risks. |
+| [`implementation-lead`](skills/implementation-lead/SKILL.md) | The lead implements the change by default. On full-stack tasks, the lead owns the backend and may delegate complex, independent frontend work. Every run gets one independent verifier followed by Logic and Simplicity reviewers. Web changes also get UX review. |
 
 ## Install
 
-Clone the repo and link the skill into your Claude Code skills folder:
+Clone the repository, then copy or link either folder from `orchestration-skills/skills/` into your agent’s skills directory. Keep the folder name and its contents together.
 
 ```bash
 git clone https://github.com/psymark/orchestration-skills.git
 ```
 
-```bash
-ln -s "$PWD/orchestration-skills/skills/implementation-super-team" ~/.claude/skills/implementation-super-team
-```
+With an agreed spec in the session, ask for either workflow.
 
-Then, in a session that already has an agreed spec, ask for it: *"Use an implementation super team to build this spec."* The skill also ships an `agents/openai.yaml`, so Codex can pick it up from `~/.codex/skills` (or wherever your Codex install reads skills from).
-
-To use Implementation Lead in Codex, run these commands from the same directory where you ran `git clone`.
-
-```bash
-mkdir -p ~/.codex/skills
-ln -s "$PWD/orchestration-skills/skills/implementation-lead" ~/.codex/skills/implementation-lead
-```
-
-> Use $implementation-lead to build this spec. Keep backend work here and delegate the frontend to a builder using the same model.
+- “Use Implementation Lead to build this spec.”
+- “Use an implementation super team to build this spec.”
 
 ## How I use Super Team
 
