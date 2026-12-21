@@ -16,6 +16,7 @@ description: Use when the caller requests Implementation Lead or wants the main 
 ## Delegate explicitly
 
 - Only the lead delegates. Start each new worker with fresh context. Explicitly set its model and reasoning effort, even when matching the lead. Avoid inheriting conversation history or model settings.
+- When waiting is the only work left, prefer a long wait that returns on worker updates. Avoid polling for progress.
 - Respect caller and platform constraints. On every assignment, retry and fallback, keep only the newest generally available version per family. Compare versions numerically and exclude preview, legacy and superseded models.
 - Choose the cheapest capable option within each role's requirements. Prefer a lightweight model for isolated read-only probes when it can reliably judge the result.
 
@@ -43,8 +44,9 @@ Start separate read-only reviewers in parallel on the same verified version. Eac
 
 - Block only on reproducible spec or contract failures, regressions, broken builds, failed required checks or concrete security, privacy or data-loss risks. Require a location, expected and observed behavior and realistic evidence. For sensitive risks, document the failure path if a safe probe is unavailable.
 - The lead evaluates each proposed simplification. Before acceptance, the owning builder applies every low-risk simplification with a clear maintenance benefit. Skip speculative refactors and stylistic preferences.
+- Where practical, collect findings from parallel reviewers before editing. Group compatible fixes and simplifications into one repair pass so reviewers recheck the same revision.
 - Before editing, the owning builder reproduces the blocker or, if a sensitive risk cannot be reproduced safely, validates the documented failure path against the code or configuration.
 - Challenge unsupported findings with evidence and add regression coverage for fixes. After two failed attempts on one finding, stop retrying, reassess and escalate unresolved decisions to the caller.
-- Have the reporter recheck fixes. Repeat affected verification and reviews after any fix or simplification. Reuse evidence only for unchanged inputs and environment.
+- Have each reporter recheck the fixes for their findings. Repeat only the verification and reviews affected by the changes. Reuse evidence only for unchanged inputs and environment.
 - Accept when required checks and reviews cover the final version and blockers are fixed, disproved or explicitly accepted by the caller. Withhold acceptance if required checks or independent reviews are missing.
 - Return short bullets with outcomes, blockers, evidence links and remaining risks.
