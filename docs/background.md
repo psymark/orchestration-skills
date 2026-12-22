@@ -42,4 +42,4 @@ While the verifier checks the spec, fresh specialists look for failure modes the
 
 ## What we measure
 
-We compare workflows with a single agent and simpler variants, such as a builder with one independent verifier. Each run starts from the same state and is graded by hidden acceptance tests in the spirit of Jimenez et al. We track success rate with confidence intervals, tokens, cost and wall-clock time. [*SWE-bench*](https://arxiv.org/abs/2310.06770)
+We compare workflows with a single agent and simpler variants, such as a builder with one independent verifier. Each run starts from the same state and is graded by hidden acceptance tests in the spirit of Jimenez et al., [*SWE-bench*](https://arxiv.org/abs/2310.06770) (2023). We track success rate with confidence intervals, tokens, cost and wall-clock time.

@@ -10,6 +10,6 @@ I keep one main session open per project. I talk to it, it holds the plan, and i
 
 ## Other sessions
 
-When a separate task turns up, such as an unrelated bug or a research question, I give it its own session with a short brief. If it needs code changes, I give it its own worktree. I keep the implementation run and its verification in the main session.
+When a separate task turns up, such as an unrelated bug or a research question, I give it its own session with a short brief. If it needs code changes, I give it its own worktree. The main session coordinates the implementation run. Each verifier and reviewer starts in a fresh, read-only session.
 
 For a small, low-risk edit, I usually ask the main session to make the change directly. I reach for Implementation Lead when I have an agreed spec and want independent verification and review.
